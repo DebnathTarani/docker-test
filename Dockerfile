@@ -29,10 +29,10 @@ WORKDIR /app
 # cloning git repo for testing
 # RUN git clone https://github.com/karimra/gnoic.git
 
-RUN uv init --bare && \
-    uv add "pyats[full]"
+# RUN uv init --bare && \
+#     uv add "pyats[full]"
 
-ENV PATH="/app/.venv/bin:$PATH"
+# ENV PATH="/app/.venv/bin:$PATH"
 
 ENTRYPOINT ["tracepath"]
 CMD ["--help"]

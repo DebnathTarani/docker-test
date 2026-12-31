@@ -1,8 +1,6 @@
 name: Sample Workflow
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       device_ip:
@@ -12,7 +10,7 @@ on:
 
 jobs:
   upgrade:
-    name: Upgrade ${{ inputs.device_ip }}
+    name: Tracepath ${{ inputs.device_ip }}
     runs-on: ubuntu-latest
 
     # Prevent parallel runs on same device
@@ -48,4 +46,4 @@ jobs:
         run: |
           docker run --rm \
             my-app:test \
-            "${{ inputs.device_ip }}"
+            -n "${{ inputs.device_ip }}"
